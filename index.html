@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strategia Gara, Pacing & Piano Gel | Pianificatore Endurance</title>
+  <meta name="description" content="Calcola il passo gara calibrato su dislivello e temperatura, pianifica i minuti esatti per gel e idratazione e stampa il braccialetto da polso per corsa, trail e ciclismo." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --caffeine: #a855f7;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    header {
+      background: linear-gradient(180deg, #111827 0%, #0b1120 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      margin-bottom: 1.75rem;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #0b1120;
+      font-size: 1.15rem;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #042f2e;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .preset-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.25rem 0.55rem;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .preset-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0.25rem 0;
+      color: var(--primary);
+    }
+
+    .kpi-value.accent { color: var(--accent); }
+    .kpi-value.warning { color: var(--warning); }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    #chartTooltip {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.78rem;
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 430px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      position: sticky;
+      top: 0;
+    }
+
+    .badge-gel {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-caff {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
+
+    /* Braccialetto da Polso */
+    .paceband-preview {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 1rem;
+      max-width: 340px;
+      margin: 0 auto;
+      border: 2px dashed #64748b;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .paceband-header {
+      text-align: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .paceband-table {
+      width: 100%;
+      font-size: 0.78rem;
+    }
+
+    .paceband-table th, .paceband-table td {
+      padding: 0.25rem 0.35rem;
+      border-bottom: 1px solid #cbd5e1;
+      color: #0f172a;
+      background: transparent;
+      position: static;
+    }
+
+    /* Monetizzazione & Affiliazioni */
+    .monetization-section {
+      margin-top: 2rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .gear-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gear-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .gear-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .gear-card h4 {
+      font-size: 0.95rem;
+      margin: 0.2rem 0;
+    }
+
+    .gear-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .gear-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .gear-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ad-slot {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Modale Privacy */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      padding: 1.5rem;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    /* Stile dedicato alla stampa del braccialetto */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableArea, #printableArea * {
+        visibility: visible;
+      }
+      #printableArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 65mm;
+        border: 1px solid #000;
+        padding: 4mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge">PF</div>
+        <div>
+          <h1>Strategia Gara, Pacing &amp; Piano Gel</h1>
+          <p>Calcolo passo su dislivello e caldo, nutrizione al minuto e braccialetto da polso</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" id="copyBtn">Copia Strategia</button>
+        <button type="button" class="btn-primary" onclick="window.print()">Stampa Braccialetto</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-main">
+      <!-- PANNELLO INPUT -->
+      <section class="card">
+        <div class="card-title">
+          <span>Parametri Gara</span>
+          <button type="button" class="preset-btn" id="resetBtn">Reset</button>
+        </div>
+
+        <div class="form-group">
+          <label for="sport">Disciplina</label>
+          <select id="sport">
+            <option value="run">Corsa su Strada</option>
+            <option value="trail">Trail Running</option>
+            <option value="bike">Ciclismo / Granfondo</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="distance">Distanza (km)</label>
+          <input type="number" id="distance" min="1" max="300" step="0.1" value="21.1" />
+          <div class="presets">
+            <button type="button" class="preset-btn" data-dist="10" data-h="0" data-m="48" data-elev="60">10K</button>
+            <button type="button" class="preset-btn" data-dist="21.1" data-h="1" data-m="45" data-elev="140">Mezza 21.1K</button>
+            <button type="button" class="preset-btn" data-dist="42.2" data-h="3" data-m="40" data-elev="280">Maratona 42.2K</button>
+            <button type="button" class="preset-btn" data-dist="50" data-h="6" data-m="15" data-elev="2200">Ultra Trail 50K</button>
+            <button type="button" class="preset-btn" data-dist="110" data-h="4" data-m="10" data-elev="1800">Granfondo 110K</button>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="hours">Tempo Obiettivo (Ore)</label>
+            <input type="number" id="hours" min="0" max="48" value="1" />
+          </div>
+          <div class="form-group">
+            <label for="minutes">Minuti</label>
+            <input type="number" id="minutes" min="0" max="59" value="45" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="elevation">Dislivello D+ (m)</label>
+            <input type="number" id="elevation" min="0" max="15000" step="10" value="140" />
+          </div>
+          <div class="form-group">
+            <label for="temp">Temperatura (°C)</label>
+            <input type="number" id="temp" min="-5" max="45" value="18" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profile">Profilo Altimetrico</label>
+          <select id="profile">
+            <option value="flat">Pianeggiante / Regolare</option>
+            <option value="rolling" selected>Ondulato (saliscendi distribuiti)</option>
+            <option value="early_climb">Salita nella prima metà</option>
+            <option value="late_climb">Salita dura nel finale</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="strategy">Strategia di Distribuzione Sforzo</label>
+          <select id="strategy">
+            <option value="even" selected>Sforzo Costante (consigliata)</option>
+            <option value="negative">Negative Split (seconda metà più veloce)</option>
+            <option value="conservative">Partenza Prudente (salva-gambe)</option>
+          </select>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="carbsHour">Carboidrati Target (g/h)</label>
+            <select id="carbsHour">
+              <option value="45">45 g/h (Leggero)</option>
+              <option value="60" selected>60 g/h (Standard)</option>
+              <option value="75">75 g/h (Avanzato)</option>
+              <option value="90">90 g/h (Alta tolleranza)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="gelCarbs">Carbo per Gel (g)</label>
+            <input type="number" id="gelCarbs" min="15" max="60" value="25" />
+          </div>
+        </div>
+      </section>
+
+      <!-- PANNELLO RISULTATI -->
+      <section>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpiPaceLabel">Passo Medio Target</div>
+            <div class="kpi-value" id="kpiPace">4:58 /km</div>
+            <div class="kpi-sub" id="kpiTotalTime">Tempo: 1h 45m</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" id="kpiGapLabel">Passo Equivalente Piano</div>
+            <div class="kpi-value accent" id="kpiGap">4:51 /km</div>
+            <div class="kpi-sub" id="kpiPenalty">Impatto D+/caldo: +7 s/km</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Piano Gel &amp; Carbo</div>
+            <div class="kpi-value warning" id="kpiGels">4 Gel</div>
+            <div class="kpi-sub" id="kpiCarbsTotal">105 g carbo totali</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Idratazione &amp; Sodio</div>
+            <div class="kpi-value" id="kpiHydration">550 ml/h</div>
+            <div class="kpi-sub" id="kpiSodium">500 mg sodio/ora</div>
+          </div>
+        </div>
+
+        <!-- GRAFICO INTERATTIVO -->
+        <div class="chart-wrapper">
+          <div class="chart-legend">
+            <span class="legend-item"><span class="dot" style="background:#38bdf8"></span> Altimetria relativa</span>
+            <span class="legend-item"><span class="dot" style="background:#10b981"></span> Ritmo target</span>
+            <span class="legend-item"><span class="dot" style="background:#f59e0b"></span> Gel standard</span>
+            <span class="legend-item"><span class="dot" style="background:#a855f7"></span> Gel + Caffeina</span>
+          </div>
+          <svg id="raceChart" viewBox="0 0 760 220" style="width:100%; height:auto; display:block;"></svg>
+          <div id="chartTooltip"></div>
+        </div>
+
+        <!-- TABELLE DETTAGLIO -->
+        <div class="card">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="splitsTab">Tabella Frazioni &amp; Gel</button>
+            <button type="button" class="tab-btn" data-tab="nutritionTab">Cronoprogramma Rifornimenti</button>
+            <button type="button" class="tab-btn" data-tab="wristbandTab">Braccialetto da Polso</button>
+          </div>
+
+          <div id="splitsTab" class="tab-panel active">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Frazione</th>
+                    <th>Quota stimata</th>
+                    <th id="thPace">Passo Target</th>
+                    <th>Tempo Parziale</th>
+                    <th>Passaggio</th>
+                    <th>Rifornimento</th>
+                  </tr>
+                </thead>
+                <tbody id="splitsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="nutritionTab" class="tab-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Minuto Gara</th>
+                    <th>Chilometro</th>
+                    <th>Tipo Assunzione</th>
+                    <th>Note Operative</th>
+                  </tr>
+                </thead>
+                <tbody id="nutritionBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="wristbandTab" class="tab-panel">
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; text-align:center;">
+              Premi <strong>Stampa Braccialetto</strong> in alto: verrà stampata solo la striscia qui sotto da ritagliare e fissare al polso con nastro trasparente.
+            </p>
+            <div class="paceband-preview" id="printableArea">
+              <div class="paceband-header" id="pbHeader">PIANO GARA 21.1 KM • OBIETTIVO 1:45:00</div>
+              <table class="paceband-table">
+                <thead>
+                  <tr>
+                    <th>KM</th>
+                    <th>PASSO</th>
+                    <th>CRONO</th>
+                    <th>FUEL</th>
+                  </tr>
+                </thead>
+                <tbody id="pbBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SEZIONE MONETIZZAZIONE (AFFILIAZIONI + ADSENSE) -->
+    <section class="monetization-section">
+      <div class="card">
+        <div class="card-title">
+          <span>Equipaggiamento Calibrato su Questa Gara</span>
+          <span style="font-size:0.75rem; color:var(--text-muted); font-weight:400;">Link consigliati</span>
+        </div>
+        <div class="gear-grid" id="gearGrid">
+          <!-- Popolato dinamicamente da JS -->
+        </div>
+      </div>
+
+      <!-- SPAZIO BANNER GOOGLE ADSENSE -->
+      <div class="ad-slot" id="adsense-slot">
+        <!-- INCOLLA QUI IL CODICE DEL TUO BANNER GOOGLE ADSENSE QUANDO APPROVATO -->
+        <span>Spazio Pubblicitario Responsivo (Google AdSense)</span>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong>Nota sulla trasparenza:</strong> Questo strumento fornisce stime a scopo informativo. In qualità di Affiliato Amazon, questo sito può ricevere un piccolo guadagno dagli acquisti idonei senza alcun costo aggiuntivo per l'utente.
+      </div>
+      <div>
+        <a id="openPrivacy">Privacy &amp; Cookie Policy</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODALE PRIVACY POLICY -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>Privacy &amp; Cookie Policy</span>
+        <button type="button" class="preset-btn" id="closePrivacy">Chiudi</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
+        <strong>1. Dati elaborati nel browser:</strong> Tutti i parametri sportivi inseriti nel calcolatore vengono elaborati esclusivamente sul dispositivo dell'utente e salvati nella memoria locale (<code>localStorage</code>) per comodità d'uso. Nessun dato personale viene inviato o archiviato su server esterni.
+      </p>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
+        <strong>2. Cookie di terze parti e pubblicità:</strong> Questo sito può utilizzare servizi pubblicitari (come Google AdSense) e programmi di affiliazione (come il Programma Affiliazione Amazon EU) che impiegano cookie tecnici o di profilazione previo consenso dell'utente per misurare le visite e mostrare annunci pertinenti.
+      </p>
+      <p style="font-size:0.85rem; color:var(--text-muted);">
+        <strong>3. Gestione del consenso:</strong> Puoi cancellare o bloccare i cookie in qualsiasi momento dalle impostazioni del tuo browser.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const els = {
+      sport: document.getElementById("sport"),
+      distance: document.getElementById("distance"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      elevation: document.getElementById("elevation"),
+      temp: document.getElementById("temp"),
+      profile: document.getElementById("profile"),
+      strategy: document.getElementById("strategy"),
+      carbsHour: document.getElementById("carbsHour"),
+      gelCarbs: document.getElementById("gelCarbs"),
+      kpiPaceLabel: document.getElementById("kpiPaceLabel"),
+      kpiPace: document.getElementById("kpiPace"),
+      kpiTotalTime: document.getElementById("kpiTotalTime"),
+      kpiGapLabel: document.getElementById("kpiGapLabel"),
+      kpiGap: document.getElementById("kpiGap"),
+      kpiPenalty: document.getElementById("kpiPenalty"),
+      kpiGels: document.getElementById("kpiGels"),
+      kpiCarbsTotal: document.getElementById("kpiCarbsTotal"),
+      kpiHydration: document.getElementById("kpiHydration"),
+      kpiSodium: document.getElementById("kpiSodium"),
+      thPace: document.getElementById("thPace"),
+      splitsBody: document.getElementById("splitsBody"),
+      nutritionBody: document.getElementById("nutritionBody"),
+      pbHeader: document.getElementById("pbHeader"),
+      pbBody: document.getElementById("pbBody"),
+      raceChart: document.getElementById("raceChart"),
+      chartTooltip: document.getElementById("chartTooltip"),
+      gearGrid: document.getElementById("gearGrid")
+    };
+
+    const STORAGE_KEY = "race_planner_v1";
+    let lastSummaryText = "";
+
+    function formatPace(secPerKm, sport) {
+      if (!isFinite(secPerKm) || secPerKm <= 0) return "--";
+      if (sport === "bike") {
+        const kmh = 3600 / secPerKm;
+        return kmh.toFixed(1) + " km/h";
+      }
+      const m = Math.floor(secPerKm / 60);
+      const s = Math.round(secPerKm % 60);
+      if (s === 60) return `${m + 1}:00 /km`;
+      return `${m}:${s < 10 ? "0" : ""}${s} /km`;
+    }
+
+    function formatClock(totalSec) {
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = Math.round(totalSec % 60);
+      const mm = m < 10 && h > 0 ? "0" + m : m;
+      const ss = s < 10 ? "0" + s : s;
+      return h > 0 ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
+    }
+
+    function saveState() {
+      const state = {
+        sport: els.sport.value,
+        distance: els.distance.value,
+        hours: els.hours.value,
+        minutes: els.minutes.value,
+        elevation: els.elevation.value,
+        temp: els.temp.value,
+        profile: els.profile.value,
+        strategy: els.strategy.value,
+        carbsHour: els.carbsHour.value,
+        gelCarbs: els.gelCarbs.value
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (s.sport) els.sport.value = s.sport;
+        if (s.distance) els.distance.value = s.distance;
+        if (s.hours !== undefined) els.hours.value = s.hours;
+        if (s.minutes !== undefined) els.minutes.value = s.minutes;
+        if (s.elevation !== undefined) els.elevation.value = s.elevation;
+        if (s.temp !== undefined) els.temp.value = s.temp;
+        if (s.profile) els.profile.value = s.profile;
+        if (s.strategy) els.strategy.value = s.strategy;
+        if (s.carbsHour) els.carbsHour.value = s.carbsHour;
+        if (s.gelCarbs) els.gelCarbs.value = s.gelCarbs;
+      } catch (e) {}
+    }
+
+    function calculate() {
+      saveState();
+
+      const sport = els.sport.value;
+      const dist = Math.max(1, parseFloat(els.distance.value) || 10);
+      const h = Math.max(0, parseInt(els.hours.value, 10) || 0);
+      const m = Math.max(0, parseInt(els.minutes.value, 10) || 0);
+      const totalSec = Math.max(60, h * 3600 + m * 60);
+      const elev = Math.max(0, parseFloat(els.elevation.value) || 0);
+      const temp = parseFloat(els.temp.value) || 18;
+      const profile = els.profile.value;
+      const strategy = els.strategy.value;
+      const carbsHour = parseFloat(els.carbsHour.value) || 60;
+      const gelCarbs = Math.max(15, parseFloat(els.gelCarbs.value) || 25);
+
+      const avgSecPerKm = totalSec / dist;
+
+      // Penalità equivalente in piano (D+ e temperatura > 18°C)
+      const elevFactor = sport === "bike" ? 0.0045 : 0.0085;
+      const equivDist = dist + (elev * elevFactor);
+      const heatPenaltyRatio = temp > 18 ? 1 + (temp - 18) * 0.011 : 1;
+      const flatEquivSecPerKm = (totalSec / equivDist) / heatPenaltyRatio;
+      const diffSec = Math.max(0, Math.round(avgSecPerKm - flatEquivSecPerKm));
+
+      // Aggiorna etichette sport
+      if (sport === "bike") {
+        els.kpiPaceLabel.textContent = "Velocità Media Target";
+        els.kpiGapLabel.textContent = "Velocità Equiv. Piano";
+        els.thPace.textContent = "Velocità Target";
+        els.kpiPenalty.textContent = `Impatto D+/caldo: -${((3600/flatEquivSecPerKm) - (3600/avgSecPerKm)).toFixed(1)} km/h`;
+      } else {
+        els.kpiPaceLabel.textContent = "Passo Medio Target";
+        els.kpiGapLabel.textContent = "Passo Equivalente Piano";
+        els.thPace.textContent = "Passo Target";
+        els.kpiPenalty.textContent = `Impatto D+/caldo: +${diffSec} s/km`;
+      }
+
+      els.kpiPace.textContent = formatPace(avgSecPerKm, sport);
+      els.kpiGap.textContent = formatPace(flatEquivSecPerKm, sport);
+      els.kpiTotalTime.textContent = `Tempo: ${h}h ${m < 10 ? "0" + m : m}m`;
+
+      // Calcolo Nutrizione & Idratazione
+      const durationHours = totalSec / 3600;
+      const totalCarbs = durationHours <= 0.75 ? 0 : Math.round(durationHours * carbsHour);
+      const numGels = totalCarbs === 0 ? 0 : Math.max(1, Math.round(totalCarbs / gelCarbs));
+
+      const hydrationMl = Math.round(Math.min(1000, Math.max(400, 500 + (temp - 18) * 28)));
+      const sodiumMg = Math.round(Math.min(1100, Math.max(350, 450 + (temp - 18) * 32)));
+
+      els.kpiGels.textContent = numGels === 0 ? "Solo Acqua" : `${numGels} Gel`;
+      els.kpiCarbsTotal.textContent = `${totalCarbs} g carbo (${carbsHour} g/h)`;
+      els.kpiHydration.textContent = `${hydrationMl} ml/h`;
+      els.kpiSodium.textContent = `${sodiumMg} mg sodio/ora`;
+
+      // Costruzione frazioni (step da 1 km fino a 50 km, altrimenti blocchi da 5 km)
+      const stepKm = dist > 55 ? 5 : 1;
+      const numSteps = Math.ceil(dist / stepKm);
+      const rawWeights = [];
+      const altitudes = [];
+
+      for (let i = 0; i < numSteps; i++) {
+        const progress = (i + 0.5) / numSteps;
+        let slopeFactor = 1.0;
+        let altRatio = 0;
+
+        if (profile === "flat") {
+          slopeFactor = 1.0;
+          altRatio = 0.1;
+        } else if (profile === "rolling") {
+          const wave = Math.sin(progress * Math.PI * 4);
+          slopeFactor = 1 + wave * 0.06 * Math.min(2, elev / (dist * 15) + 0.4);
+          altRatio = 0.45 + 0.35 * Math.sin(progress * Math.PI * 4 - Math.PI / 2);
+        } else if (profile === "early_climb") {
+          slopeFactor = progress < 0.45 ? 1.12 : 0.91;
+          altRatio = progress < 0.45 ? (progress / 0.45) : 1 - ((progress - 0.45) / 0.55) * 0.7;
+        } else if (profile === "late_climb") {
+          slopeFactor = progress > 0.6 ? 1.15 : 0.92;
+          altRatio = progress <= 0.6 ? 0.2 * (progress / 0.6) : 0.2 + 0.8 * ((progress - 0.6) / 0.4);
+        }
+
+        let stratFactor = 1.0;
+        if (strategy === "negative") {
+          stratFactor = 1.035 - progress * 0.07; // parte leggermente più lento, chiude più veloce
+        } else if (strategy === "conservative") {
+          stratFactor = progress < 0.25 ? 1.04 : 0.987;
+        }
+
+        rawWeights.push(slopeFactor * stratFactor);
+        altitudes.push(Math.round(altRatio * Math.max(elev, 50)));
+      }
+
+      // Normalizza pesi affinché la somma dei tempi coincida esattamente con totalSec
+      const splits = [];
+      let rawTotal = 0;
+      for (let i = 0; i < numSteps; i++) {
+        const segLen = i === numSteps - 1 ? dist - i * stepKm : stepKm;
+        rawTotal += segLen * avgSecPerKm * rawWeights[i];
+      }
+      const normFactor = totalSec / rawTotal;
+
+      let cumSec = 0;
+      for (let i = 0; i < numSteps; i++) {
+        const startKm = i * stepKm;
+        const endKm = Math.min(dist, (i + 1) * stepKm);
+        const segLen = endKm - startKm;
+        const segSec = segLen * avgSecPerKm * rawWeights[i] * normFactor;
+        const segPace = segSec / segLen;
+        cumSec += segSec;
+
+        splits.push({
+          index: i + 1,
+          startKm,
+          endKm,
+          segSec,
+          segPace,
+          cumSec,
+          alt: altitudes[i],
+          gel: null
+        });
+      }
+
+      // Distribuzione temporale dei gel (evitando gli ultimi 12 minuti di gara)
+      const gelPlan = [];
+      if (numGels > 0) {
+        const usableSec = Math.max(totalSec * 0.85, totalSec - 720);
+        const intervalSec = usableSec / (numGels + 0.35);
+
+        for (let g = 1; g <= numGels; g++) {
+          const targetSec = Math.round(intervalSec * g);
+          const isCaffeine = g >= Math.ceil(numGels * 0.68) && durationHours >= 1.3;
+
+          // Trova la frazione corrispondente
+          let matchedSplit = splits[splits.length - 1];
+          for (const sp of splits) {
+            if (sp.cumSec >= targetSec) {
+              matchedSplit = sp;
+              break;
+            }
+          }
+
+          const gelObj = {
+            number: g,
+            minute: Math.round(targetSec / 60),
+            km: matchedSplit.endKm.toFixed(1),
+            caffeine: isCaffeine,
+            splitIndex: matchedSplit.index
+          };
+          matchedSplit.gel = gelObj;
+          gelPlan.push(gelObj);
+        }
+      }
+
+      renderTables(splits, gelPlan, sport, dist, h, m);
+      renderChart(splits, sport);
+      renderGear(temp, elev, numGels, sport);
+      buildCopySummary(sport, dist, h, m, avgSecPerKm, gelPlan, hydrationMl, sodiumMg);
+    }
+
+    function renderTables(splits, gelPlan, sport, dist, h, m) {
+      // Tabella Frazioni
+      els.splitsBody.innerHTML = splits.map(sp => {
+        const label = sp.endKm - sp.startKm < 0.99
+          ? `${sp.startKm.toFixed(0)} - ${sp.endKm.toFixed(1)} km`
+          : `Km ${sp.endKm.toFixed(0)}`;
+        const fuelHtml = sp.gel
+          ? (sp.gel.caffeine
+              ? `<span class="badge-caff">Gel #${sp.gel.number} + Caffeina</span>`
+              : `<span class="badge-gel">Gel #${sp.gel.number}</span>`)
+          : `<span style="color:var(--text-muted)">Acqua</span>`;
+
+        return `
+          <tr>
+            <td><strong>${label}</strong></td>
+            <td>+${sp.alt} m</td>
+            <td><strong>${formatPace(sp.segPace, sport)}</strong></td>
+            <td>${formatClock(sp.segSec)}</td>
+            <td>${formatClock(sp.cumSec)}</td>
+            <td>${fuelHtml}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // Tabella Nutrizione
+      if (gelPlan.length === 0) {
+        els.nutritionBody.innerHTML = `
+          <tr>
+            <td colspan="5" style="color:var(--text-muted);">
+              Per gare sotto i 45 minuti non sono necessari gel energetici: concentra l'attenzione su una buona idratazione pre-partenza e sorsi d'acqua ai ristori.
+            </td>
+          </tr>
+        `;
+      } else {
+        els.nutritionBody.innerHTML = gelPlan.map(g => `
+          <tr>
+            <td><strong>#${g.number}</strong></td>
+            <td><strong>${g.minute}'</strong></td>
+            <td>Km ${g.km}</td>
+            <td>${g.caffeine ? '<span class="badge-caff">Gel + Caffeina (50-75 mg)</span>' : '<span class="badge-gel">Gel Carbo Standard</span>'}</td>
+            <td style="color:var(--text-muted)">Assumere con 2-3 sorsi d'acqua naturale per facilitare lo svuotamento gastrico.</td>
+          </tr>
+        `).join("");
+      }
+
+      // Braccialetto da Polso (campiona ogni 2-5 km se gara lunga per restare compatto sul polso)
+      els.pbHeader.textContent = `GARA ${dist} KM • TARGET ${h}:${m < 10 ? "0" + m : m}:00`;
+      const pbStride = splits.length > 25 ? 2 : 1;
+      const pbRows = splits.filter((sp, idx) => idx % pbStride === pbStride - 1 || sp.gel || idx === splits.length - 1);
+
+      els.pbBody.innerHTML = pbRows.map(sp => {
+        const fuelMark = sp.gel ? (sp.gel.caffeine ? `GEL#${sp.gel.number}+CAF` : `GEL#${sp.gel.number}`) : "-";
+        return `
+          <tr>
+            <td><strong>${sp.endKm.toFixed(sp.endKm % 1 === 0 ? 0 : 1)}</strong></td>
+            <td>${formatPace(sp.segPace, sport).replace(" /km", "")}</td>
+            <td><strong>${formatClock(sp.cumSec)}</strong></td>
+            <td>${fuelMark}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderChart(splits, sport) {
+      const W = 760, H = 220;
+      const padL = 42, padR = 18, padT = 20, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxAlt = Math.max(...splits.map(s => s.alt), 10);
+      const paces = splits.map(s => s.segPace);
+      const minPace = Math.min(...paces) * 0.96;
+      const maxPace = Math.max(...paces) * 1.04;
+      const paceSpan = Math.max(1, maxPace - minPace);
+
+      const getX = idx => padL + (splits.length === 1 ? plotW / 2 : (idx / (splits.length - 1)) * plotW);
+      const getYAlt = alt => padT + plotH - (alt / maxAlt) * (plotH * 0.75);
+      // Nella corsa un numero più basso (es. 4:30 vs 5:00) è più veloce -> più in alto sul grafico
+      const getYPace = p => sport === "bike"
+        ? padT + plotH - (((3600/p) - (3600/maxPace)) / Math.max(0.1, (3600/minPace) - (3600/maxPace))) * plotH
+        : padT + ((p - minPace) / paceSpan) * plotH;
+
+      let altPath = `M ${getX(0)} ${padT + plotH} `;
+      splits.forEach((s, i) => { altPath += `L ${getX(i)} ${getYAlt(s.alt)} `; });
+      altPath += `L ${getX(splits.length - 1)} ${padT + plotH} Z`;
+
+      let pacePath = "";
+      splits.forEach((s, i) => {
+        pacePath += `${i === 0 ? "M" : "L"} ${getX(i)} ${getYPace(s.segPace)} `;
+      });
+
+      let gelMarkers = "";
+      splits.forEach((s, i) => {
+        if (s.gel) {
+          const cx = getX(i);
+          const cy = getYPace(s.segPace);
+          const color = s.gel.caffeine ? "#a855f7" : "#f59e0b";
+          gelMarkers += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${color}" stroke="#0f172a" stroke-width="1.5" />`;
+        }
+      });
+
+      let hoverZones = "";
+      const zoneW = plotW / splits.length;
+      splits.forEach((s, i) => {
+        const x = getX(i) - zoneW / 2;
+        hoverZones += `<rect x="${Math.max(padL, x)}" y="${padT}" width="${zoneW}" height="${plotH}" fill="transparent" data-idx="${i}" class="chart-hover" />`;
+      });
+
+      els.raceChart.innerHTML = `
+        <defs>
+          <linearGradient id="altGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#334155" />
+        <path d="${altPath}" fill="url(#altGrad)" />
+        <path d="${pacePath}" fill="none" stroke="#10b981" stroke-width="2.5" />
+        ${gelMarkers}
+        <text x="${padL}" y="${H - 8}" fill="#94a3b8" font-size="11">Start</text>
+        <text x="${W - padR - 42}" y="${H - 8}" fill="#94a3b8" font-size="11">Km ${splits[splits.length - 1].endKm.toFixed(0)}</text>
+        ${hoverZones}
+      `;
+
+      // Tooltip interattivo
+      els.raceChart.querySelectorAll(".chart-hover").forEach(rect => {
+        rect.addEventListener("mousemove", e => {
+          const sp = splits[parseInt(rect.dataset.idx, 10)];
+          const bounds = els.raceChart.getBoundingClientRect();
+          els.chartTooltip.style.display = "block";
+          els.chartTooltip.style.left = Math.min(bounds.width - 170, Math.max(10, e.clientX - bounds.left + 12)) + "px";
+          els.chartTooltip.style.top = "12px";
+          els.chartTooltip.innerHTML = `
+            <strong>Km ${sp.endKm.toFixed(1)}</strong><br>
+            Ritmo: <span style="color:#10b981">${formatPace(sp.segPace, sport)}</span><br>
+            Crono: ${formatClock(sp.cumSec)}<br>
+            ${sp.gel ? `<span style="color:#f59e0b">Rifornimento: Gel #${sp.gel.number}${sp.gel.caffeine ? " + Caffeina" : ""}</span>` : ""}
+          `;
+        });
+        rect.addEventListener("mouseleave", () => {
+          els.chartTooltip.style.display = "none";
+        });
+      });
+    }
+
+    function renderGear(temp, elev, numGels, sport) {
+      // Sostituisci i link di ricerca Amazon con i tuoi link affiliati diretti (?tag=tuotag-21)
+      const items = [
+        {
+          tag: numGels > 0 ? `Fabbisogno: ${numGels} Gel` : "Integrazione Gara",
+          title: "Gel Energetici Isotonici & Caffeina",
+          desc: "Formati facili da digerire in corsa senza pesantezza gastrica, ideali per seguire i minuti della tabella.",
+          url: "https://www.amazon.it/s?k=gel+energetici+corsa+isotonici"
+        },
+        {
+          tag: temp >= 22 ? `Caldo previsto (${temp}°C)` : "Equilibrio Elettrolitico",
+          title: "Sali Minerali & Sodio in Polvere o Pastiglie",
+          desc: "Indispensabili per prevenire crampi e cali di pressione quando la sudorazione supera i 500 ml/ora.",
+          url: "https://www.amazon.it/s?k=elettroliti+sodio+sport+endurance"
+        },
+        {
+          tag: elev >= 400 || sport === "trail" ? `Dislivello ${elev}m D+` : "Trasporto Comodo",
+          title: sport === "bike" ? "Borracce Termiche Ciclismo 750ml" : "Cintura Porta-Gel & Soft Flask",
+          desc: "Permette di portare con te gel e sali senza rimbalzi fastidiosi e senza dipendere solo dai ristori.",
+          url: sport === "bike"
+            ? "https://www.amazon.it/s?k=borraccia+termica+ciclismo+750ml"
+            : "https://www.amazon.it/s?k=cintura+running+porta+gel+soft+flask"
+        }
+      ];
+
+      els.gearGrid.innerHTML = items.map(item => `
+        <div class="gear-card">
+          <div>
+            <div class="gear-tag">${item.tag}</div>
+            <h4>${item.title}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <a href="${item.url}" target="_blank" rel="nofollow sponsored noopener" class="gear-link">
+            Vedi opzioni su Amazon →
+          </a>
+        </div>
+      `).join("");
+    }
+
+    function buildCopySummary(sport, dist, h, m, avgSecPerKm, gelPlan, hydrationMl, sodiumMg) {
+      const gelsText = gelPlan.length === 0
+        ? "Nessun gel necessario (solo acqua)."
+        : gelPlan.map(g => `- Gel #${g.number} al minuto ${g.minute}' (Km ${g.km})${g.caffeine ? " [CON CAFFEINA]" : ""}`).join("\n");
+
+      lastSummaryText = [
+        `PIANO STRATEGIA GARA (${dist} km)`,
+        `Obiettivo: ${h}h ${m < 10 ? "0" + m : m}m | Ritmo medio: ${formatPace(avgSecPerKm, sport)}`,
+        `Idratazione: ${hydrationMl} ml/ora | Sodio: ${sodiumMg} mg/ora`,
+        ``,
+        `PIANO RIFORNIMENTI:`,
+        gelsText
+      ].join("\n");
+    }
+
+    // Eventi Input
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    // Preset Distanze
+    document.querySelectorAll(".preset-btn[data-dist]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        els.distance.value = btn.dataset.dist;
+        els.hours.value = btn.dataset.h;
+        els.minutes.value = btn.dataset.m;
+        els.elevation.value = btn.dataset.elev;
+        if (parseFloat(btn.dataset.elev) >= 1000) els.sport.value = "trail";
+        if (parseFloat(btn.dataset.dist) >= 100) els.sport.value = "bike";
+        calculate();
+      });
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      els.sport.value = "run";
+      els.distance.value = "21.1";
+      els.hours.value = "1";
+      els.minutes.value = "45";
+      els.elevation.value = "140";
+      els.temp.value = "18";
+      els.profile.value = "rolling";
+      els.strategy.value = "even";
+      els.carbsHour.value = "60";
+      els.gelCarbs.value = "25";
+      calculate();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Copia negli appunti
+    const copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastSummaryText);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = "Copiato!";
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      } catch (e) {
+        alert(lastSummaryText);
+      }
+    });
+
+    // Modale Privacy
+    const modal = document.getElementById("privacyModal");
+    document.getElementById("openPrivacy").addEventListener("click", () => { modal.style.display = "flex"; });
+    document.getElementById("closePrivacy").addEventListener("click", () => { modal.style.display = "none"; });
+    modal.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
+
+    loadState();
+    calculate();
+  </script>
+</body>
+</html>
