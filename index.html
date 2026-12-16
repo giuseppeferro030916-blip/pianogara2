@@ -3,8 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Strategia Gara, Pacing & Piano Gel | Pianificatore Endurance</title>
-  <meta name="description" content="Calcola il passo gara calibrato su dislivello e temperatura, pianifica i minuti esatti per gel e idratazione e stampa il braccialetto da polso per corsa, trail e ciclismo." />
+  <title>PianoGara — Strategia Gara, Pacing &amp; Piano Gel | pianogara.it</title>
+  <meta name="description" content="Pianifica la tua gara con PianoGara.it: calcola il passo calibrato su dislivello e caldo, programma i minuti esatti per gel e idratazione e stampa il braccialetto da polso." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://pianogara.it/" />
+
+  <!-- Open Graph / Condivisione Social & WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="PianoGara" />
+  <meta property="og:title" content="PianoGara — Strategia Gara, Pacing &amp; Piano Gel" />
+  <meta property="og:description" content="Calcola il ritmo gara su dislivello e temperatura, pianifica i gel al minuto e stampa il braccialetto da polso gratuito per corsa, trail e ciclismo." />
+  <meta property="og:url" content="https://pianogara.it/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PianoGara — Strategia Gara, Pacing &amp; Piano Gel" />
+  <meta name="twitter:description" content="Calcola il passo calibrato su salite e caldo, programma i gel e stampa il tuo braccialetto gara su pianogara.it." />
+
+  <!-- Dati Strutturati SEO (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PianoGara",
+    "url": "https://pianogara.it/",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "All",
+    "inLanguage": "it",
+    "description": "Calcolatore gratuito di strategia gara, passo equivalente in piano, pianificazione gel energetici, idratazione e braccialetto stampabile da polso.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  }
+  </script>
+
   <style>
     :root {
       --bg: #0b1120;
@@ -60,25 +95,45 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: grid;
       place-items: center;
-      font-weight: 800;
+      font-weight: 900;
       color: #0b1120;
       font-size: 1.15rem;
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .brand h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: 1.4rem;
+      font-weight: 800;
       letter-spacing: -0.02em;
+    }
+
+    .domain-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
     }
 
     .brand p {
@@ -303,6 +358,7 @@
       margin-bottom: 1rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.6rem;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -385,6 +441,15 @@
       margin: 0 auto;
       border: 2px dashed #64748b;
       font-family: "Courier New", Courier, monospace;
+    }
+
+    .paceband-brand {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #475569;
+      margin-bottom: 0.2rem;
     }
 
     .paceband-header {
@@ -553,10 +618,13 @@
   <header>
     <div class="container header-inner">
       <div class="brand">
-        <div class="brand-badge">PF</div>
+        <div class="brand-badge">PG</div>
         <div>
-          <h1>Strategia Gara, Pacing &amp; Piano Gel</h1>
-          <p>Calcolo passo su dislivello e caldo, nutrizione al minuto e braccialetto da polso</p>
+          <div class="brand-title-row">
+            <h1>PianoGara</h1>
+            <span class="domain-pill">pianogara.it</span>
+          </div>
+          <p>Strategia Gara, Pacing su Dislivello &amp; Caldo, Piano Gel e Braccialetto da Polso</p>
         </div>
       </div>
       <div class="header-actions">
@@ -739,6 +807,7 @@
               Premi <strong>Stampa Braccialetto</strong> in alto: verrà stampata solo la striscia qui sotto da ritagliare e fissare al polso con nastro trasparente.
             </p>
             <div class="paceband-preview" id="printableArea">
+              <div class="paceband-brand">PIANOGARA.IT</div>
               <div class="paceband-header" id="pbHeader">PIANO GARA 21.1 KM • OBIETTIVO 1:45:00</div>
               <table class="paceband-table">
                 <thead>
@@ -778,7 +847,7 @@
 
     <footer>
       <div>
-        <strong>Nota sulla trasparenza:</strong> Questo strumento fornisce stime a scopo informativo. In qualità di Affiliato Amazon, questo sito può ricevere un piccolo guadagno dagli acquisti idonei senza alcun costo aggiuntivo per l'utente.
+        <strong>PianoGara.it</strong> — Questo strumento fornisce stime a scopo informativo. In qualità di Affiliato Amazon, questo sito può ricevere un piccolo guadagno dagli acquisti idonei senza alcun costo aggiuntivo per l'utente.
       </div>
       <div>
         <a id="openPrivacy">Privacy &amp; Cookie Policy</a>
@@ -790,11 +859,11 @@
   <div class="modal-backdrop" id="privacyModal">
     <div class="modal-box">
       <div class="card-title">
-        <span>Privacy &amp; Cookie Policy</span>
+        <span>Privacy &amp; Cookie Policy — PianoGara.it</span>
         <button type="button" class="preset-btn" id="closePrivacy">Chiudi</button>
       </div>
       <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
-        <strong>1. Dati elaborati nel browser:</strong> Tutti i parametri sportivi inseriti nel calcolatore vengono elaborati esclusivamente sul dispositivo dell'utente e salvati nella memoria locale (<code>localStorage</code>) per comodità d'uso. Nessun dato personale viene inviato o archiviato su server esterni.
+        <strong>1. Dati elaborati nel browser:</strong> Tutti i parametri sportivi inseriti su <strong>pianogara.it</strong> vengono elaborati esclusivamente sul dispositivo dell'utente e salvati nella memoria locale (<code>localStorage</code>) per comodità d'uso. Nessun dato personale viene inviato o archiviato su server esterni.
       </p>
       <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
         <strong>2. Cookie di terze parti e pubblicità:</strong> Questo sito può utilizzare servizi pubblicitari (come Google AdSense) e programmi di affiliazione (come il Programma Affiliazione Amazon EU) che impiegano cookie tecnici o di profilazione previo consenso dell'utente per misurare le visite e mostrare annunci pertinenti.
@@ -837,7 +906,7 @@
       gearGrid: document.getElementById("gearGrid")
     };
 
-    const STORAGE_KEY = "race_planner_v1";
+    const STORAGE_KEY = "pianogara_state_v1";
     let lastSummaryText = "";
 
     function formatPace(secPerKm, sport) {
@@ -949,7 +1018,7 @@
       els.kpiHydration.textContent = `${hydrationMl} ml/h`;
       els.kpiSodium.textContent = `${sodiumMg} mg sodio/ora`;
 
-      // Costruzione frazioni (step da 1 km fino a 50 km, altrimenti blocchi da 5 km)
+      // Costruzione frazioni (step da 1 km fino a 55 km, altrimenti blocchi da 5 km)
       const stepKm = dist > 55 ? 5 : 1;
       const numSteps = Math.ceil(dist / stepKm);
       const rawWeights = [];
@@ -977,7 +1046,7 @@
 
         let stratFactor = 1.0;
         if (strategy === "negative") {
-          stratFactor = 1.035 - progress * 0.07; // parte leggermente più lento, chiude più veloce
+          stratFactor = 1.035 - progress * 0.07;
         } else if (strategy === "conservative") {
           stratFactor = progress < 0.25 ? 1.04 : 0.987;
         }
@@ -1026,7 +1095,6 @@
           const targetSec = Math.round(intervalSec * g);
           const isCaffeine = g >= Math.ceil(numGels * 0.68) && durationHours >= 1.3;
 
-          // Trova la frazione corrispondente
           let matchedSplit = splits[splits.length - 1];
           for (const sp of splits) {
             if (sp.cumSec >= targetSec) {
@@ -1054,7 +1122,6 @@
     }
 
     function renderTables(splits, gelPlan, sport, dist, h, m) {
-      // Tabella Frazioni
       els.splitsBody.innerHTML = splits.map(sp => {
         const label = sp.endKm - sp.startKm < 0.99
           ? `${sp.startKm.toFixed(0)} - ${sp.endKm.toFixed(1)} km`
@@ -1077,7 +1144,6 @@
         `;
       }).join("");
 
-      // Tabella Nutrizione
       if (gelPlan.length === 0) {
         els.nutritionBody.innerHTML = `
           <tr>
@@ -1098,7 +1164,6 @@
         `).join("");
       }
 
-      // Braccialetto da Polso (campiona ogni 2-5 km se gara lunga per restare compatto sul polso)
       els.pbHeader.textContent = `GARA ${dist} KM • TARGET ${h}:${m < 10 ? "0" + m : m}:00`;
       const pbStride = splits.length > 25 ? 2 : 1;
       const pbRows = splits.filter((sp, idx) => idx % pbStride === pbStride - 1 || sp.gel || idx === splits.length - 1);
@@ -1130,7 +1195,6 @@
 
       const getX = idx => padL + (splits.length === 1 ? plotW / 2 : (idx / (splits.length - 1)) * plotW);
       const getYAlt = alt => padT + plotH - (alt / maxAlt) * (plotH * 0.75);
-      // Nella corsa un numero più basso (es. 4:30 vs 5:00) è più veloce -> più in alto sul grafico
       const getYPace = p => sport === "bike"
         ? padT + plotH - (((3600/p) - (3600/maxPace)) / Math.max(0.1, (3600/minPace) - (3600/maxPace))) * plotH
         : padT + ((p - minPace) / paceSpan) * plotH;
@@ -1177,7 +1241,6 @@
         ${hoverZones}
       `;
 
-      // Tooltip interattivo
       els.raceChart.querySelectorAll(".chart-hover").forEach(rect => {
         rect.addEventListener("mousemove", e => {
           const sp = splits[parseInt(rect.dataset.idx, 10)];
@@ -1243,7 +1306,7 @@
         : gelPlan.map(g => `- Gel #${g.number} al minuto ${g.minute}' (Km ${g.km})${g.caffeine ? " [CON CAFFEINA]" : ""}`).join("\n");
 
       lastSummaryText = [
-        `PIANO STRATEGIA GARA (${dist} km)`,
+        `PIANOGARA.IT — STRATEGIA GARA (${dist} km)`,
         `Obiettivo: ${h}h ${m < 10 ? "0" + m : m}m | Ritmo medio: ${formatPace(avgSecPerKm, sport)}`,
         `Idratazione: ${hydrationMl} ml/ora | Sodio: ${sodiumMg} mg/ora`,
         ``,
@@ -1252,13 +1315,11 @@
       ].join("\n");
     }
 
-    // Eventi Input
     document.querySelectorAll("input, select").forEach(el => {
       el.addEventListener("input", calculate);
       el.addEventListener("change", calculate);
     });
 
-    // Preset Distanze
     document.querySelectorAll(".preset-btn[data-dist]").forEach(btn => {
       btn.addEventListener("click", () => {
         els.distance.value = btn.dataset.dist;
@@ -1271,7 +1332,6 @@
       });
     });
 
-    // Reset
     document.getElementById("resetBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       els.sport.value = "run";
@@ -1287,7 +1347,6 @@
       calculate();
     });
 
-    // Tabs
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -1297,7 +1356,6 @@
       });
     });
 
-    // Copia negli appunti
     const copyBtn = document.getElementById("copyBtn");
     copyBtn.addEventListener("click", async () => {
       try {
@@ -1310,7 +1368,6 @@
       }
     });
 
-    // Modale Privacy
     const modal = document.getElementById("privacyModal");
     document.getElementById("openPrivacy").addEventListener("click", () => { modal.style.display = "flex"; });
     document.getElementById("closePrivacy").addEventListener("click", () => { modal.style.display = "none"; });
