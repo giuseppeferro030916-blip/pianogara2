@@ -21,22 +21,63 @@
   <meta name="twitter:title" content="PianoGara — Strategia Gara, Pacing &amp; Piano Gel" />
   <meta name="twitter:description" content="Calcola il passo calibrato su salite e caldo, programma i gel e stampa il tuo braccialetto gara su pianogara.it." />
 
-  <!-- Dati Strutturati SEO (Schema.org) -->
+  <!-- Dati Strutturati SEO: WebApplication + FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "PianoGara",
-    "url": "https://pianogara.it/",
-    "applicationCategory": "SportsApplication",
-    "operatingSystem": "All",
-    "inLanguage": "it",
-    "description": "Calcolatore gratuito di strategia gara, passo equivalente in piano, pianificazione gel energetici, idratazione e braccialetto stampabile da polso.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "EUR"
-    }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "PianoGara",
+        "url": "https://pianogara.it/",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "All",
+        "inLanguage": "it",
+        "description": "Calcolatore gratuito di strategia gara, passo equivalente in piano, pianificazione gel energetici, idratazione e braccialetto stampabile da polso.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EUR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Quanti gel energetici servono per una mezza maratona o una maratona?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Per gare oltre i 60-75 minuti si consiglia un apporto compreso tra 45 e 90 grammi di carboidrati l'ora, pari in media a 1 gel ogni 30-40 minuti. In una maratona da 3 ore e 30 minuti corrispondono solitamente a 5-7 gel distribuiti in modo regolare."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quando conviene assumere i gel con caffeina in gara?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La caffeina raggiunge il picco nel sangue dopo circa 30-45 minuti dall'assunzione e riduce la percezione della fatica. Per questo PianoGara colloca i gel con caffeina nell'ultimo terzo della competizione, evitando di assumerli troppo presto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cos'è il Passo Equivalente in Piano (GAP) e come influisce il caldo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Il Passo Equivalente in Piano stima lo sforzo reale normalizzando il dislivello positivo (D+) e la temperatura ambientale. Sopra i 18°C la dispersione termica aumenta la frequenza cardiaca, rallentando il ritmo sostenibile a parità di impegno fisiologico."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Come si utilizza il braccialetto da polso stampabile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cliccando su Stampa Braccialetto viene generata una striscia compatta con passaggi chilometrici, ritmo target e rifornimenti. Dopo averla ritagliata, basta plastificarla con comune nastro adesivo trasparente e fissarla al polso prima del via."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -67,7 +108,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       padding-bottom: 3rem;
     }
 
@@ -476,7 +517,7 @@
 
     /* Monetizzazione & Affiliazioni */
     .monetization-section {
-      margin-top: 2rem;
+      margin-top: 1.75rem;
       display: grid;
       gap: 1.25rem;
     }
@@ -539,6 +580,72 @@
       color: var(--primary);
     }
 
+    /* Guida Metodologica & SEO (AdSense Ready) */
+    .guide-section {
+      margin-top: 1.75rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .guide-intro {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .guide-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .guide-block h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .guide-block p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .faq-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .faq-item h3 {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-item p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
     .ad-slot {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -551,10 +658,11 @@
       font-size: 0.8rem;
       text-align: center;
       padding: 1rem;
+      margin-top: 1.5rem;
     }
 
     footer {
-      margin-top: 2.5rem;
+      margin-top: 2.25rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
       font-size: 0.8rem;
@@ -826,7 +934,7 @@
       </section>
     </div>
 
-    <!-- SEZIONE MONETIZZAZIONE (AFFILIAZIONI + ADSENSE) -->
+    <!-- EQUIPAGGIAMENTO CALIBRATO (AFFILIAZIONI) -->
     <section class="monetization-section">
       <div class="card">
         <div class="card-title">
@@ -837,17 +945,91 @@
           <!-- Popolato dinamicamente da JS -->
         </div>
       </div>
-
-      <!-- SPAZIO BANNER GOOGLE ADSENSE -->
-      <div class="ad-slot" id="adsense-slot">
-        <!-- INCOLLA QUI IL CODICE DEL TUO BANNER GOOGLE ADSENSE QUANDO APPROVATO -->
-        <span>Spazio Pubblicitario Responsivo (Google AdSense)</span>
-      </div>
     </section>
+
+    <!-- GUIDA METODOLOGICA & FAQ (CONTENUTO INFORMATIVO E SEO) -->
+    <section class="guide-section">
+      <article class="card">
+        <div class="card-title">
+          <h2>Come Pianificare Passo, Gel e Idratazione in Gara</h2>
+        </div>
+        <p class="guide-intro">
+          Dividere semplicemente i chilometri per il tempo finale funziona solo su piste perfettamente pianeggianti e con clima fresco. Nelle gare reali su strada, nei trail e nelle granfondo, <strong>pendenza, temperatura e gestione delle scorte di glicogeno</strong> determinano la tenuta negli ultimi chilometri. PianoGara applica i principi della fisiologia dell'endurance per trasformare il tuo obiettivo cronometrico in una tabella operativa sostenibile.
+        </p>
+
+        <div class="guide-grid">
+          <div class="guide-block">
+            <h3>1. Passo Equivalente in Piano (GAP) e Caldo</h3>
+            <p>
+              Affrontare una salita richiede un costo energetico superiore rispetto alla pianura: mantenere lo stesso ritmo in salita porta ad accumulare lattato prematuramente. Il modello stima il <strong>Passo Equivalente in Piano</strong> convertendo il dislivello positivo (D+) in distanza aggiuntiva equivalente e applicando una correzione termica quando la temperatura supera i 18°C, soglia oltre la quale il corpo devia parte del flusso sanguigno verso la pelle per dissipare calore.
+            </p>
+          </div>
+
+          <div class="guide-block">
+            <h3>2. Sforzo Costante vs Negative Split</h3>
+            <p>
+              La strategia a <strong>Sforzo Costante</strong> rallenta leggermente nei tratti in salita e recupera in discesa per mantenere stabile l'impegno metabolico. Il <strong>Negative Split</strong> imposta invece una prima metà leggermente più controllata per risparmiare glicogeno muscolare e accelerare nella seconda parte, riducendo il rischio di crollo dopo il 30° chilometro in maratona.
+            </p>
+          </div>
+
+          <div class="guide-block">
+            <h3>3. Distribuzione dei Gel e Ruolo della Caffeina</h3>
+            <p>
+              Le riserve endogene di glicogeno iniziano a calare sensibilmente dopo 75-90 minuti di sforzo intenso. Assumere gel a intervalli regolari (tipicamente 45-60 g di carboidrati/ora per amatori evoluti, fino a 75-90 g/ora se l'intestino è allenato) mantiene stabile la glicemia. I <strong>gel con caffeina</strong> vengono posizionati nell'ultimo terzo di gara per sfruttare il picco stimolante sul sistema nervoso centrale nel momento di massima fatica.
+            </p>
+          </div>
+
+          <div class="guide-block">
+            <h3>4. Idratazione e Reintegro del Sodio</h3>
+            <p>
+              Una disidratazione superiore al 2% del peso corporeo compromette la prestazione aerobica. Il calcolatore adegua i millilitri orari di liquidi e i milligrammi di sodio in base alla temperatura esterna. Ricorda di assumere ogni gel energetico insieme a <strong>2-3 sorsi di acqua naturale</strong> (evitando bevande troppo zuccherate nello stesso momento) per favorire un rapido assorbimento gastrico.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>Domande Frequenti (FAQ)</h2>
+        </div>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Quanti gel energetici servono per una mezza maratona o una maratona?</h3>
+            <p>
+              Per sforzi inferiori ai 45-60 minuti le scorte di glicogeno sono già sufficienti e basta idratarsi. In una mezza maratona oltre i 90 minuti sono indicati 2-3 gel, mentre in maratona si pianificano in genere 5-7 gel distribuiti dal 25°-30° minuto fino a circa 15 minuti dal traguardo.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Perché l'ultimo gel viene programmato prima degli ultimi 12 minuti?</h3>
+            <p>
+              I carboidrati ingeriti richiedono in media 10-15 minuti per transitare dallo stomaco ed essere resi disponibili nel flusso ematico. Assumere un gel negli ultimi minuti non produce benefici energetici prima dell'arrivo e può appesantire lo stomaco durante lo sprint finale.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Posso usare il calcolatore per Trail Running e Granfondo di ciclismo?</h3>
+            <p>
+              Sì: selezionando <strong>Trail Running</strong> o <strong>Ciclismo / Granfondo</strong> nel menu iniziale, il motore adatta automaticamente il coefficiente di penalità del dislivello (che in bici incide diversamente rispetto alla corsa) ed esprime il ritmo in km/h per il ciclismo.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Come posso portare con me il piano durante la gara?</h3>
+            <p>
+              Puoi cliccare su <strong>Stampa Braccialetto</strong> per ottenere una tabella essenziale da ritagliare, rivestire con nastro adesivo trasparente (per proteggerla dal sudore) e chiudere intorno al polso, oppure usare <strong>Copia Strategia</strong> per salvare il riepilogo nelle note dello smartphone.
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SPAZIO BANNER GOOGLE ADSENSE -->
+    <div class="ad-slot" id="adsense-slot">
+      <!-- INCOLLA QUI IL CODICE DEL TUO BANNER GOOGLE ADSENSE QUANDO APPROVATO -->
+      <span>Spazio Pubblicitario Responsivo (Google AdSense)</span>
+    </div>
 
     <footer>
       <div>
-        <strong>PianoGara.it</strong> — Questo strumento fornisce stime a scopo informativo. In qualità di Affiliato Amazon, questo sito può ricevere un piccolo guadagno dagli acquisti idonei senza alcun costo aggiuntivo per l'utente.
+        <strong>PianoGara.it</strong> — Questo strumento fornisce stime a scopo informativo e non sostituisce il parere di un medico o di un preparatore atletico. In qualità di Affiliato Amazon, questo sito può ricevere un piccolo guadagno dagli acquisti idonei senza alcun costo aggiuntivo per l'utente.
       </div>
       <div>
         <a id="openPrivacy">Privacy &amp; Cookie Policy</a>
@@ -1262,7 +1444,7 @@
     }
 
     function renderGear(temp, elev, numGels, sport) {
-      // Sostituisci i link di ricerca Amazon con i tuoi link affiliati diretti (?tag=tuotag-21)
+      // Sostituisci i link di ricerca Amazon con i tuoi link affiliati diretti (&tag=tuotag-21)
       const items = [
         {
           tag: numGels > 0 ? `Fabbisogno: ${numGels} Gel` : "Integrazione Gara",
