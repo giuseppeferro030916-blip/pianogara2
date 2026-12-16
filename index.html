@@ -677,30 +677,10 @@
     footer a {
       color: var(--accent);
       text-decoration: none;
-      cursor: pointer;
     }
 
-    /* Modale Privacy */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 50;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 600px;
-      width: 100%;
-      padding: 1.5rem;
-      max-height: 85vh;
-      overflow-y: auto;
+    footer a:hover {
+      text-decoration: underline;
     }
 
     /* Stile dedicato alla stampa del braccialetto */
@@ -935,7 +915,7 @@
       </section>
     </div>
 
-    <!-- EQUIPAGGIAMENTO CALIBRATO (AFFILIAZIONI) -->
+    <!-- EQUIPAGGIAMENTO CALIBRATO (AFFILIAZIONI AMAZON: pianogara-21) -->
     <section class="monetization-section">
       <div class="card">
         <div class="card-title">
@@ -1033,29 +1013,10 @@
         <strong>PianoGara.it</strong> — Questo strumento fornisce stime a scopo informativo e non sostituisce il parere di un medico o di un preparatore atletico. In qualità di Affiliato Amazon, questo sito può ricevere un piccolo guadagno dagli acquisti idonei senza alcun costo aggiuntivo per l'utente.
       </div>
       <div>
-        <a id="openPrivacy">Privacy &amp; Cookie Policy</a>
+        <a href="privacy.html">Privacy &amp; Cookie Policy</a>
       </div>
     </footer>
   </main>
-
-  <!-- MODALE PRIVACY POLICY -->
-  <div class="modal-backdrop" id="privacyModal">
-    <div class="modal-box">
-      <div class="card-title">
-        <span>Privacy &amp; Cookie Policy — PianoGara.it</span>
-        <button type="button" class="preset-btn" id="closePrivacy">Chiudi</button>
-      </div>
-      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
-        <strong>1. Dati elaborati nel browser:</strong> Tutti i parametri sportivi inseriti su <strong>pianogara.it</strong> vengono elaborati esclusivamente sul dispositivo dell'utente e salvati nella memoria locale (<code>localStorage</code>) per comodità d'uso. Nessun dato personale viene inviato o archiviato su server esterni.
-      </p>
-      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.75rem;">
-        <strong>2. Cookie di terze parti e pubblicità:</strong> Questo sito può utilizzare servizi pubblicitari (come Google AdSense) e programmi di affiliazione (come il Programma Affiliazione Amazon EU) che impiegano cookie tecnici o di profilazione previo consenso dell'utente per misurare le visite e mostrare annunci pertinenti.
-      </p>
-      <p style="font-size:0.85rem; color:var(--text-muted);">
-        <strong>3. Gestione del consenso:</strong> Puoi cancellare o bloccare i cookie in qualsiasi momento dalle impostazioni del tuo browser.
-      </p>
-    </div>
-  </div>
 
   <script>
     const els = {
@@ -1090,6 +1051,7 @@
     };
 
     const STORAGE_KEY = "pianogara_state_v1";
+    const AMAZON_TAG = "pianogara-21";
     let lastSummaryText = "";
 
     function formatPace(secPerKm, sport) {
@@ -1445,27 +1407,26 @@
     }
 
     function renderGear(temp, elev, numGels, sport) {
-      // Sostituisci i link di ricerca Amazon con i tuoi link affiliati diretti (&tag=tuotag-21)
       const items = [
         {
           tag: numGels > 0 ? `Fabbisogno: ${numGels} Gel` : "Integrazione Gara",
           title: "Gel Energetici Isotonici & Caffeina",
           desc: "Formati facili da digerire in corsa senza pesantezza gastrica, ideali per seguire i minuti della tabella.",
-          url: "https://www.amazon.it/s?k=gel+energetici+corsa+isotonici"
+          url: `https://www.amazon.it/s?k=gel+energetici+corsa+isotonici&tag=${AMAZON_TAG}`
         },
         {
           tag: temp >= 22 ? `Caldo previsto (${temp}°C)` : "Equilibrio Elettrolitico",
           title: "Sali Minerali & Sodio in Polvere o Pastiglie",
           desc: "Indispensabili per prevenire crampi e cali di pressione quando la sudorazione supera i 500 ml/ora.",
-          url: "https://www.amazon.it/s?k=elettroliti+sodio+sport+endurance"
+          url: `https://www.amazon.it/s?k=elettroliti+sodio+sport+endurance&tag=${AMAZON_TAG}`
         },
         {
           tag: elev >= 400 || sport === "trail" ? `Dislivello ${elev}m D+` : "Trasporto Comodo",
           title: sport === "bike" ? "Borracce Termiche Ciclismo 750ml" : "Cintura Porta-Gel & Soft Flask",
           desc: "Permette di portare con te gel e sali senza rimbalzi fastidiosi e senza dipendere solo dai ristori.",
           url: sport === "bike"
-            ? "https://www.amazon.it/s?k=borraccia+termica+ciclismo+750ml"
-            : "https://www.amazon.it/s?k=cintura+running+porta+gel+soft+flask"
+            ? `https://www.amazon.it/s?k=borraccia+termica+ciclismo+750ml&tag=${AMAZON_TAG}`
+            : `https://www.amazon.it/s?k=cintura+running+porta+gel+soft+flask&tag=${AMAZON_TAG}`
         }
       ];
 
@@ -1550,11 +1511,6 @@
         alert(lastSummaryText);
       }
     });
-
-    const modal = document.getElementById("privacyModal");
-    document.getElementById("openPrivacy").addEventListener("click", () => { modal.style.display = "flex"; });
-    document.getElementById("closePrivacy").addEventListener("click", () => { modal.style.display = "none"; });
-    modal.addEventListener("click", e => { if (e.target === modal) modal.style.display = "none"; });
 
     loadState();
     calculate();
